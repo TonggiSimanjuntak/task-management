@@ -15,16 +15,19 @@ func Setup(db *pgxpool.Pool, jwtSecret string) *gin.Engine {
 	// Repository
 	healthRepo := repositories.NewHealthRepository(db)
 	userRepo := repositories.NewUserRepository(db)
+	taskRepo := repositories.NewTaskRepository(db)
 
 	// Service
 	healthService := services.NewHealthService(healthRepo)
 	authService := services.NewAuthService(userRepo, jwtSecret)
 	userService := services.NewUserService(userRepo)
+	taskService := services.NewTaskService(taskRepo, userRepo)
 
 	// Handler
 	healthHandler := handlers.NewHealthHandler(healthService)
 	authHandler := handlers.NewAuthHandler(authService)
 	userHandler := handlers.NewUserHandler(userService)
+	taskHandler := handlers.NewTaskHandler(taskService)
 
 	r := gin.Default()
 	api := r.Group("/api")
@@ -38,6 +41,12 @@ func Setup(db *pgxpool.Pool, jwtSecret string) *gin.Engine {
 	protected.Use(middlewares.Auth(jwtSecret))
 	protected.GET("/auth/me", authHandler.Me)
 	protected.GET("/users", userHandler.List)
+	protected.GET("/tasks", taskHandler.List)
+	protected.GET("/tasks/:id", taskHandler.Detail)
+	protected.POST("/tasks", taskHandler.Create)
+	protected.PUT("/tasks/:id", taskHandler.Update)
+	protected.PATCH("/tasks/:id/status", taskHandler.UpdateStatus)
+	protected.DELETE("/tasks/:id", taskHandler.Delete)
 
 	return r
 }
