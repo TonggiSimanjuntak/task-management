@@ -20,8 +20,9 @@ func main() {
 	port := os.Getenv("PORT")
 	databaseURL := os.Getenv("DATABASE_URL")
 	jwtSecret := os.Getenv("JWT_SECRET")
-	if port == "" || databaseURL == "" || jwtSecret == "" {
-		log.Fatal("PORT, DATABASE_URL, dan JWT_SECRET wajib diisi di file .env")
+	frontendURL := os.Getenv("FRONTEND_URL")                                     // ⭐ BARU
+	if port == "" || databaseURL == "" || jwtSecret == "" || frontendURL == "" { // ✏️ DIUBAH (tambah frontendURL)
+		log.Fatal("PORT, DATABASE_URL, JWT_SECRET, dan FRONTEND_URL wajib diisi di file .env") // ✏️ DIUBAH (pesan)
 	}
 
 	// 2. Hubungkan ke PostgreSQL
@@ -37,6 +38,6 @@ func main() {
 	log.Println("Berhasil terhubung ke PostgreSQL")
 
 	// 3. Siapkan router dan jalankan server
-	r := router.Setup(db, jwtSecret)
+	r := router.Setup(db, jwtSecret, frontendURL)
 	r.Run(":" + port)
 }
