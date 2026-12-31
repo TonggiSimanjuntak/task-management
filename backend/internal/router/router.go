@@ -1,6 +1,7 @@
 package router
 
 import (
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
 
@@ -11,7 +12,7 @@ import (
 )
 
 // Setup menyiapkan semua handler dan mendaftarkan route.
-func Setup(db *pgxpool.Pool, jwtSecret string) *gin.Engine {
+func Setup(db *pgxpool.Pool, jwtSecret string, frontendURL string) *gin.Engine {
 	// Repository
 	healthRepo := repositories.NewHealthRepository(db)
 	userRepo := repositories.NewUserRepository(db)
@@ -30,6 +31,14 @@ func Setup(db *pgxpool.Pool, jwtSecret string) *gin.Engine {
 	taskHandler := handlers.NewTaskHandler(taskService)
 
 	r := gin.Default()
+
+	// ⭐ BARU — izinkan frontend memanggil API (blok ini sampai "}))")
+	r.Use(cors.New(cors.Config{
+		AllowOrigins: []string{frontendURL},
+		AllowMethods: []string{"GET", "POST", "PUT", "PATCH", "DELETE"},
+		AllowHeaders: []string{"Content-Type", "Authorization"},
+	}))
+
 	api := r.Group("/api")
 
 	// Route publik (tanpa token)
