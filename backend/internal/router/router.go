@@ -19,10 +19,12 @@ func Setup(db *pgxpool.Pool, jwtSecret string) *gin.Engine {
 	// Service
 	healthService := services.NewHealthService(healthRepo)
 	authService := services.NewAuthService(userRepo, jwtSecret)
+	userService := services.NewUserService(userRepo)
 
 	// Handler
 	healthHandler := handlers.NewHealthHandler(healthService)
 	authHandler := handlers.NewAuthHandler(authService)
+	userHandler := handlers.NewUserHandler(userService)
 
 	r := gin.Default()
 	api := r.Group("/api")
@@ -35,6 +37,7 @@ func Setup(db *pgxpool.Pool, jwtSecret string) *gin.Engine {
 	protected := api.Group("")
 	protected.Use(middlewares.Auth(jwtSecret))
 	protected.GET("/auth/me", authHandler.Me)
+	protected.GET("/users", userHandler.List)
 
 	return r
 }

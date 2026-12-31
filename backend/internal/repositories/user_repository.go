@@ -56,3 +56,25 @@ func (r *UserRepository) FindByID(id int) (*models.User, error) {
 	}
 	return &user, nil
 }
+
+// FindAll mengambil semua user, diurutkan berdasarkan nama.
+func (r *UserRepository) FindAll() ([]models.User, error) {
+	rows, err := r.db.Query(context.Background(),
+		"SELECT id, name, username FROM users ORDER BY name",
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	users := []models.User{}
+	for rows.Next() {
+		var user models.User
+		if err := rows.Scan(&user.ID, &user.Name, &user.Username); err != nil {
+			return nil, err
+		}
+		users = append(users, user)
+	}
+
+	return users, rows.Err()
+}
