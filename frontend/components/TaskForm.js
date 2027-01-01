@@ -1,5 +1,8 @@
 // Form tambah / ubah task
-export default function TaskForm({ form, users, editId, formError, onChange, onSubmit, onCancel }) {
+export default function TaskForm({ form, users, editId, formError, onChange, onSubmit, onCancel, errorCount }) {
+  const today = new Date().toLocaleDateString("en-CA");
+  const minDate = editId ? undefined : today;
+
   return (
     <form className="card task-form" onSubmit={onSubmit}>
       <div className="task-form-header">
@@ -9,7 +12,11 @@ export default function TaskForm({ form, users, editId, formError, onChange, onS
         </button>
       </div>
 
-      {formError && <p className="error">{formError}</p>}
+      {formError && (
+        <p key={errorCount} className="error shake">
+          {formError}
+        </p>
+      )}
 
       <div className="form-group">
         <label>Judul</label>
@@ -33,7 +40,13 @@ export default function TaskForm({ form, users, editId, formError, onChange, onS
 
         <div className="form-group">
           <label>Deadline</label>
-          <input type="date" name="deadline" value={form.deadline} onChange={onChange} />
+          <input
+            type="date"
+            name="deadline"
+            value={form.deadline}
+            onChange={onChange}
+            min={minDate}
+          />
         </div>
       </div>
 

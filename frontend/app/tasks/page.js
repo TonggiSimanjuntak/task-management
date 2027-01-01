@@ -38,6 +38,7 @@ export default function TasksPage() {
   const [form, setForm] = useState(emptyForm);
   const [formError, setFormError] = useState("");
   const [editId, setEditId] = useState(null); // null = tambah, berisi id = ubah
+  const [errorCount, setErrorCount] = useState(0); // bertambah setiap simpan gagal
 
   // Keluar: hapus token lalu ke halaman login
   function handleLogout() {
@@ -115,7 +116,8 @@ export default function TasksPage() {
     setEditId(null);
   }
 
-  // Simpan form: tambah (POST) atau ubah (PUT)
+
+    // Simpan form: tambah (POST) atau ubah (PUT)
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -133,6 +135,7 @@ export default function TasksPage() {
       loadTasks();
     } else {
       setFormError(res.message);
+      setErrorCount((count) => count + 1);
     }
   }
 
@@ -166,6 +169,8 @@ export default function TasksPage() {
     });
   }, []);
 
+  
+
   return (
     <main className="tasks-page">
       <TasksHeader
@@ -182,6 +187,7 @@ export default function TasksPage() {
           users={users}
           editId={editId}
           formError={formError}
+          errorCount={errorCount}
           onChange={handleChange}
           onSubmit={handleSubmit}
           onCancel={closeForm}

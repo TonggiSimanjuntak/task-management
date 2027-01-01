@@ -52,6 +52,12 @@ func isValidStatus(status string) bool {
 	return status == "todo" || status == "in_progress" || status == "done"
 }
 
+// isPastDate mengecek apakah tanggal (YYYY-MM-DD) sudah lewat dari hari ini.
+func isPastDate(date string) bool {
+	today := time.Now().Format("2006-01-02")
+	return date < today
+}
+
 // validateTaskRequest memeriksa data task dari user sebelum disimpan.
 func (s *TaskService) validateTaskRequest(req *models.TaskRequest) error {
 	// 1. Judul wajib, maksimal 150 karakter
@@ -66,9 +72,6 @@ func (s *TaskService) validateTaskRequest(req *models.TaskRequest) error {
 	// 2. Status: kosong berarti todo, selain itu harus salah satu dari tiga nilai
 	if req.Status == "" {
 		req.Status = "todo"
-	}
-	if req.Status != "todo" && req.Status != "in_progress" && req.Status != "done" {
-		return ValidationError{"Status harus todo, in_progress, atau done"}
 	}
 	if !isValidStatus(req.Status) {
 		return ValidationError{"Status harus todo, in_progress, atau done"}
@@ -95,8 +98,12 @@ func (s *TaskService) validateTaskRequest(req *models.TaskRequest) error {
 
 // Create memvalidasi data, lalu menyimpan task baru.
 func (s *TaskService) Create(req models.TaskRequest) (*models.Task, error) {
-	if err := s.validateTaskRequest(&req); err != nil { //
+	if err := s.validateTaskRequest(&req); err != nil {
 		return nil, err
+	}
+
+	if isPastDate(req.Deadline) {
+		return nil, ValidationError{"Deadline tidak boleh tanggal yang sudah lewat"}
 	}
 
 	id, err := s.taskRepo.Create(req)
@@ -108,11 +115,23 @@ func (s *TaskService) Create(req models.TaskRequest) (*models.Task, error) {
 
 // Update memvalidasi data, lalu mengubah task.
 func (s *TaskService) Update(id int, req models.TaskRequest) (*models.Task, error) {
-	if err := s.validateTaskRequest(&req); err != nil { //
+	if err := s.validateTaskRequest(&req); err != nil {
 		return nil, err
 	}
 
-	err := s.taskRepo.Update(id, req)
+	oldTask, err := s.taskRepo.FindByID(id)
+	if errors.Is(err, repositories.ErrNotFound) {
+		return nil, ErrTaskNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	if req.Deadline != oldTask.Deadline && isPastDate(req.Deadline) {
+		return nil, ValidationError{"Deadline tidak boleh tanggal yang sudah lewat"}
+	}
+
+	err = s.taskRepo.Update(id, req)
 	if errors.Is(err, repositories.ErrNotFound) {
 		return nil, ErrTaskNotFound
 	}
