@@ -2,7 +2,12 @@
 export default function TaskForm({ form, users, editId, formError, onChange, onSubmit, onCancel }) {
   return (
     <form className="card task-form" onSubmit={onSubmit}>
-      <h2>{editId ? "Ubah Task" : "Tambah Task"}</h2>
+      <div className="task-form-header">
+        <h2>{editId ? "Ubah Task" : "Tambah Task"}</h2>
+        <button type="button" className="btn-close" onClick={onCancel} title="Tutup form">
+          ×
+        </button>
+      </div>
 
       {formError && <p className="error">{formError}</p>}
 
