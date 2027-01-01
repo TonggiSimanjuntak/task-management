@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 import TaskCard from "@/components/TaskCard";
 import TaskForm from "@/components/TaskForm";
+import TasksHeader from "@/components/TasksHeader";
 
 // Teks yang tampil untuk setiap status
 const statusLabel = {
@@ -167,21 +168,12 @@ export default function TasksPage() {
 
   return (
     <main className="tasks-page">
-      <header className="tasks-header">
-        <h1>Daftar Task</h1>
-        <div className="tasks-user">
-          <span>Halo, {user ? user.name : "..."}</span>
-          <button onClick={handleLogout}>Keluar</button>
-        </div>
-      </header>
-
-
-    {/* Tombol tambah, tampil kalau form tertutup */}
-      {!showForm && (
-        <div className="tasks-toolbar">
-          <button onClick={() => setShowForm(true)}>+ Tambah Task</button>
-        </div>
-      )}
+      <TasksHeader
+        userName={user ? user.name : "..."}
+        showAddButton={!showForm}
+        onLogout={handleLogout}
+        onAdd={() => setShowForm(true)}
+      />
 
     {/* Form tambah / ubah, tampil kalau form dibuka */}
       {showForm && (

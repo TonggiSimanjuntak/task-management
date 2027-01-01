@@ -10,10 +10,15 @@ export default function TaskCard({ task, onStatusChange, onEdit, onDelete }) {
   return (
     <div className="card task-item">
       <h3>{task.title}</h3>
-      {task.description && <p>{task.description}</p>}
-      <p className="task-meta">
-        Deadline: {task.deadline} · Assignee: {task.assignee_name}
-      </p>
+      {task.description && <p className="task-desc">{task.description}</p>}
+      <div className="task-meta">
+        <span>
+          Deadline: <strong>{task.deadline}</strong>
+        </span>
+        <span>
+          Assignee: <strong>{task.assignee_name}</strong>
+        </span>
+      </div>
 
       <div className="task-footer">
         <span className={"status status-" + task.status}>
@@ -30,7 +35,7 @@ export default function TaskCard({ task, onStatusChange, onEdit, onDelete }) {
             <option value="done">Done</option>
           </select>
 
-          <button className="btn-secondary" onClick={() => onEdit(task)}>
+          <button className="btn-outline" onClick={() => onEdit(task)}>
             Ubah
           </button>
 

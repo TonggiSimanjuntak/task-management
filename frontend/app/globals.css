@@ -22,7 +22,7 @@ h1 {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-/* Halaman login */
+/* login */
 .login-page {
   min-height: 100vh;
   display: flex;
@@ -36,7 +36,6 @@ h1 {
   max-width: 360px;
 }
 
-/* Form */
 .form-group {
   margin-bottom: 14px;
 }
@@ -55,6 +54,7 @@ textarea {
   border: 1px solid #ccc;
   border-radius: 6px;
   font-size: 14px;
+  font-family: inherit;
 }
 
 button {
@@ -64,6 +64,7 @@ button {
   background: #2563eb;
   color: #fff;
   font-size: 14px;
+  font-family: inherit;
   cursor: pointer;
 }
 
@@ -76,7 +77,6 @@ button:disabled {
   width: 100%;
 }
 
-/* Pesan */
 .error {
   background: #fdecea;
   color: #b42318;
@@ -93,20 +93,33 @@ button:disabled {
   text-align: center;
 }
 
-
-
-/* ===== Halaman tasks ===== */
+/* halaman tasks */
 .tasks-page {
   max-width: 800px;
   margin: 0 auto;
   padding: 24px 16px;
 }
 
+/* header tetap di atas saat scroll */
+.tasks-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
 .tasks-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+}
+
+.tasks-header h1 {
+  margin: 0;
 }
 
 .tasks-user {
@@ -115,6 +128,7 @@ button:disabled {
   gap: 12px;
 }
 
+/* kartu task */
 .task-item {
   margin-bottom: 12px;
 }
@@ -124,11 +138,16 @@ button:disabled {
 }
 
 .task-meta {
+  display: flex;
+  gap: 24px;
   font-size: 14px;
   color: #6b7280;
-  margin: 8px 0;
 }
 
+.task-meta strong {
+  color: #111827;
+  font-weight: 600;
+}
 
 .status {
   display: inline-block;
@@ -153,23 +172,14 @@ button:disabled {
   color: #15803d;
 }
 
+/* dropdown status dan tombol di kartu */
 .task-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 8px;
-}
-
-.task-footer select {
-  width: auto;
-}
-
-/*  DIUBAH: dropdown di kartu dibuat lebih kecil */
-.task-footer select {
-  width: auto;
-  padding: 4px 8px;
-  font-size: 14px;
-  cursor: pointer;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #eee;
 }
 
 .task-actions {
@@ -178,18 +188,23 @@ button:disabled {
   gap: 8px;
 }
 
+.task-actions select {
+  width: auto;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
 .task-actions button {
   padding: 4px 12px;
-  font-size: 14px;
 }
 
 .btn-danger {
   background: #dc2626;
 }
 
-
+/* form tambah dan ubah task */
 .tasks-toolbar {
-  margin-bottom: 16px;
+  margin-top: 12px;
 }
 
 .task-form {
@@ -213,8 +228,62 @@ button:disabled {
   gap: 8px;
 }
 
-/* ini untuk button form tambah task */
 .btn-secondary {
   background: #e5e7eb;
   color: #374151;
+}
+
+.task-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.task-form h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.btn-close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.btn-close:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.btn-outline {
+  background: #fff;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.btn-outline:hover {
+  background: #eff6ff;
+}
+
+.task-item h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.task-desc {
+  font-size: 15px;
+  color: #4b5563;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.task-meta {
+  font-size: 13px;
+  color: #6b7280;
 }
