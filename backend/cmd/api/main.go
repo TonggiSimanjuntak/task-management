@@ -20,9 +20,9 @@ func main() {
 	port := os.Getenv("PORT")
 	databaseURL := os.Getenv("DATABASE_URL")
 	jwtSecret := os.Getenv("JWT_SECRET")
-	frontendURL := os.Getenv("FRONTEND_URL")                                     // ⭐ BARU
-	if port == "" || databaseURL == "" || jwtSecret == "" || frontendURL == "" { // ✏️ DIUBAH (tambah frontendURL)
-		log.Fatal("PORT, DATABASE_URL, JWT_SECRET, dan FRONTEND_URL wajib diisi di file .env") // ✏️ DIUBAH (pesan)
+	frontendURL := os.Getenv("FRONTEND_URL")
+	if port == "" || databaseURL == "" || jwtSecret == "" || frontendURL == "" { //  (tambah frontendURL)
+		log.Fatal("PORT, DATABASE_URL, JWT_SECRET, dan FRONTEND_URL wajib diisi di file .env") //  (pesan)
 	}
 
 	// 2. Hubungkan ke PostgreSQL

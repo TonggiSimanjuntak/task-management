@@ -70,7 +70,7 @@ func (s *TaskService) validateTaskRequest(req *models.TaskRequest) error {
 	if req.Status != "todo" && req.Status != "in_progress" && req.Status != "done" {
 		return ValidationError{"Status harus todo, in_progress, atau done"}
 	}
-	if !isValidStatus(req.Status) { //  DIUBAH
+	if !isValidStatus(req.Status) {
 		return ValidationError{"Status harus todo, in_progress, atau done"}
 	}
 
@@ -95,7 +95,7 @@ func (s *TaskService) validateTaskRequest(req *models.TaskRequest) error {
 
 // Create memvalidasi data, lalu menyimpan task baru.
 func (s *TaskService) Create(req models.TaskRequest) (*models.Task, error) {
-	if err := s.validateTaskRequest(&req); err != nil { // 🔧
+	if err := s.validateTaskRequest(&req); err != nil { //
 		return nil, err
 	}
 
@@ -108,7 +108,7 @@ func (s *TaskService) Create(req models.TaskRequest) (*models.Task, error) {
 
 // Update memvalidasi data, lalu mengubah task.
 func (s *TaskService) Update(id int, req models.TaskRequest) (*models.Task, error) {
-	if err := s.validateTaskRequest(&req); err != nil { // 🔧
+	if err := s.validateTaskRequest(&req); err != nil { //
 		return nil, err
 	}
 
@@ -124,7 +124,7 @@ func (s *TaskService) Update(id int, req models.TaskRequest) (*models.Task, erro
 
 // UpdateStatus memvalidasi status, lalu mengubah status task.
 func (s *TaskService) UpdateStatus(id int, status string) (*models.Task, error) {
-	if !isValidStatus(status) { // 🔧
+	if !isValidStatus(status) { //
 		return nil, ValidationError{"Status harus todo, in_progress, atau done"}
 	}
 

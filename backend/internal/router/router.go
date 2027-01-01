@@ -6,7 +6,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"backend/internal/handlers"
-	"backend/internal/middlewares" // ⭐ BARU
+	"backend/internal/middlewares"
 	"backend/internal/repositories"
 	"backend/internal/services"
 )
@@ -32,7 +32,7 @@ func Setup(db *pgxpool.Pool, jwtSecret string, frontendURL string) *gin.Engine {
 
 	r := gin.Default()
 
-	// ⭐ BARU — izinkan frontend memanggil API (blok ini sampai "}))")
+	// izinkan frontend memanggil API
 	r.Use(cors.New(cors.Config{
 		AllowOrigins: []string{frontendURL},
 		AllowMethods: []string{"GET", "POST", "PUT", "PATCH", "DELETE"},
@@ -45,7 +45,7 @@ func Setup(db *pgxpool.Pool, jwtSecret string, frontendURL string) *gin.Engine {
 	api.GET("/health", healthHandler.Check)
 	api.POST("/auth/login", authHandler.Login)
 
-	// ⭐ BARU — Route terlindungi (wajib token)
+	// route terlindungi (wajib token)
 	protected := api.Group("")
 	protected.Use(middlewares.Auth(jwtSecret))
 	protected.GET("/auth/me", authHandler.Me)

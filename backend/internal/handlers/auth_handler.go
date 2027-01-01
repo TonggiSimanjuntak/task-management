@@ -6,7 +6,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"backend/internal/helpers" // ⭐ BARU
+	"backend/internal/helpers"
 	"backend/internal/models"
 	"backend/internal/services"
 )
@@ -23,22 +23,22 @@ func NewAuthHandler(service *services.AuthService) *AuthHandler {
 func (h *AuthHandler) Login(c *gin.Context) {
 	var req models.LoginRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		helpers.Error(c, 400, "Username dan password wajib diisi") // ✏️ DIUBAH
+		helpers.Error(c, 400, "Username dan password wajib diisi") //
 		return
 	}
 
 	token, user, err := h.service.Login(req.Username, req.Password)
 	if errors.Is(err, services.ErrInvalidLogin) {
-		helpers.Error(c, 401, err.Error()) // ✏️ DIUBAH
+		helpers.Error(c, 401, err.Error()) //
 		return
 	}
 	if err != nil {
 		log.Println("Login gagal:", err)
-		helpers.Error(c, 500, "Terjadi kesalahan pada server") // ✏️ DIUBAH
+		helpers.Error(c, 500, "Terjadi kesalahan pada server") //
 		return
 	}
 
-	helpers.Success(c, 200, "Login berhasil", gin.H{"token": token, "user": user}) // ✏️ DIUBAH
+	helpers.Success(c, 200, "Login berhasil", gin.H{"token": token, "user": user}) //
 }
 
 // Me menangani GET /api/auth/me.
