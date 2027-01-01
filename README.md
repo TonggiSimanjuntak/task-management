@@ -217,6 +217,15 @@ Semua response memakai format yang sama:
 - Daftar task belum memiliki fitur pencarian, filter, atau pagination.
 - Belum ada unit test.
 
+## Bonus Chatbot
+
+Bonus chatbot belum dikerjakan pada test ini karena saya memprioritaskan fitur wajib. Pengalaman saya yang berkaitan:
+
+- **[Jaga](https://github.com/TonggiSimanjuntak/jaga)**: chatbot berbasis Gemini dengan *function calling*. Chatbot memanggil fungsi backend (Go) untuk mengecek data di database, memandu kuis risiko, dan mengirim laporan, lalu menjawab berdasarkan hasil fungsi tersebut, bukan dari ingatan model.
+- **[llm-hallucination](https://github.com/TonggiSimanjuntak/llm-hallucination)**: proyek tim (saya sebagai ketua) yang mengukur halusinasi LLM pada pertanyaan layanan publik berbahasa Indonesia. Dengan RAG, tingkat halusinasi turun dari 84,1% menjadi 4,8% pada 63 soal uji.
+
+Kalau chatbot ditambahkan ke aplikasi ini, rencananya chatbot menjawab pertanyaan tentang task (misalnya "task apa yang deadline-nya minggu ini?") dengan mengambil data dari API task terlebih dahulu, supaya jawabannya sesuai data dan tidak mengarang.
+
 ## Pembuat
 
 **Tonggi Simanjuntak**
