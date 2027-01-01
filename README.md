@@ -26,15 +26,15 @@ Dibuat sebagai technical test Fullstack Developer Intern di PT Moonlay Technolog
 
 Halaman login
 
-![Halaman login](docs/screenshots/login.png)
+![Halaman login](docs/screenshots/Screenshot%202027-01-01%20135417.png)
 
 Halaman daftar task
 
-![Halaman daftar task](docs/screenshots/tasks.png)
+![Halaman daftar task](docs/screenshots/Screenshot%202027-01-01%20135454.png)
 
 Form tambah task
 
-![Form tambah task](docs/screenshots/task-form.png)
+![Form tambah task](docs/screenshots/Screenshot%202027-01-01%20135555.png)
 
 ## Struktur Folder
 
