@@ -44,7 +44,7 @@ func (h *TaskHandler) List(c *gin.Context) {
 
 // Detail menangani GET /api/tasks/:id.
 func (h *TaskHandler) Detail(c *gin.Context) {
-	id, ok := parseTaskID(c) // 🔧
+	id, ok := parseTaskID(c) //
 	if !ok {
 		return
 	}
@@ -88,7 +88,7 @@ func (h *TaskHandler) Create(c *gin.Context) {
 
 // Update menangani PUT /api/tasks/:id.
 func (h *TaskHandler) Update(c *gin.Context) {
-	id, ok := parseTaskID(c) // 🔧
+	id, ok := parseTaskID(c) //
 	if !ok {
 		return
 	}
